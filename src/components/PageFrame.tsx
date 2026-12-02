@@ -1,5 +1,5 @@
 'use client'
-import { usePathname } from 'next/navigation'
+import { usePathname } from '@/components/LocalizedNavigation'
 import type { ReactNode } from 'react'
 import './internal-pages.css'
 export default function PageFrame({ children }: { children: ReactNode }) {

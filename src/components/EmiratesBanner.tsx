@@ -1,7 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { T, useRegional } from './RegionalProvider'
 import Icon from './Icon'
 import { locationHref } from '@/lib/location-routing'

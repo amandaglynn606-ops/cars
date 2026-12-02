@@ -1,12 +1,13 @@
+import { localizedMetadata } from '@/lib/language-server'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { locationPages } from '@/lib/location-pages'
 import { locationGroups, locationEmirates } from '@/lib/location-routing'
 import { destinationMedia } from '@/lib/destination-media'
 import { T } from '@/components/RegionalProvider'
 import Icon from '@/components/Icon'
 import './locations.css'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Luxury Car Rental Locations Across the UAE',
   description:
     'Explore rental locations by emirate, from Dubai neighbourhoods to UAE coastal stays. Explore cars and check delivery arrangements for your address.',
@@ -70,7 +71,7 @@ export default function Page() {
             {group.links.map((link) => (
               <Link href={link.href} key={link.href} className="z-location-link">
                 <div>
-                  <h3>{link.name}</h3>
+                  <h3><T>{link.name}</T></h3>
                   <span>
                     <T>Plan your rental</T>
                     <Icon name="arrow" size={18} />
@@ -84,3 +85,5 @@ export default function Page() {
     </div>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

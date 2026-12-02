@@ -1,6 +1,6 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
+import { usePathname } from '@/components/LocalizedNavigation'
 import { hasWhatsapp } from '@/lib/config'
 import { buildQuickChatUrl } from '@/lib/whatsapp'
 import WhatsappIcon from './WhatsappIcon'
@@ -23,7 +23,7 @@ export default function WhatsappFab() {
         <small>
           <T>Chat with Zavi</T>
         </small>
-        <strong>WhatsApp</strong>
+        <strong><T>WhatsApp</T></strong>
       </span>
     </a>
   )

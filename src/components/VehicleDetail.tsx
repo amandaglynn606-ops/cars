@@ -1,6 +1,6 @@
 import { notFound, permanentRedirect } from 'next/navigation'
 import { headers } from 'next/headers'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { getCarByRoute, getRelatedCars } from '@/lib/fleet'
 import { carHref, monthlyCarHref, categorySlug } from '@/lib/catalogue'
 import { siteConfig } from '@/lib/config'
@@ -9,6 +9,7 @@ import CarCard from '@/components/CarCard'
 import ReserveVehicle from '@/components/ReserveVehicle'
 import VehicleTitle from '@/components/VehicleTitle'
 import { rentalPeriodRates } from '@/lib/monthly-pricing'
+import { localDestination, translatedSchema } from '@/lib/language-server'
 export type VehicleDetailProps = {
   params: Promise<{ slug: string; model: string }>
   searchParams: Promise<{
@@ -31,7 +32,7 @@ export async function vehicleMetadata(
   const title = car.name + (monthly ? ' Monthly Rental in Dubai' : ' Rental in Dubai')
   const description = monthly
     ? `Rent the ${car.name} for 30 days in Dubai with 20% off the daily-rate equivalent. View available colours, monthly pricing and request your dates.`
-    : null
+    : `Rent the ${car.name} in Dubai. View available colours, daily rates and photos, then request availability for your dates with Zavi.`
   return {
     title,
     description,
@@ -56,10 +57,10 @@ export default async function VehicleDetail({
     const q = new URLSearchParams()
     for (const k of ['start', 'end', 'location', 'colour', 'event'] as const)
       if (query[k]) q.set(k, query[k])
-    permanentRedirect(
+    permanentRedirect(await localDestination(
       (monthlyPage || query.plan === 'monthly' ? monthlyCarHref(car) : carHref(car)) +
         (q.size ? '?' + q.toString() : ''),
-    )
+    ))
   }
   const monthly = monthlyPage
   const displayedRate = monthly ? car.pricing.monthly : car.pricing.daily
@@ -91,9 +92,10 @@ export default async function VehicleDetail({
   return (
     <>
       <script
+        suppressHydrationWarning
         nonce={nonce}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(await translatedSchema(jsonLd)).replace(/</g, '\\u003c') }}
       />
       <div className="container-lux z-detail">
         <div className="z-detail-grid">
@@ -108,7 +110,7 @@ export default async function VehicleDetail({
                 <dt>
                   <T>{String(label)}</T>
                 </dt>
-                <dd>{value}</dd>
+                <dd><T>{String(value)}</T></dd>
               </div>
             ))}
           </dl>

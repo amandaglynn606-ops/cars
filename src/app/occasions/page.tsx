@@ -1,10 +1,11 @@
+import { localizedMetadata } from '@/lib/language-server'
 ﻿import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { occasionPages } from '@/lib/occasion-pages'
 import { T } from '@/components/RegionalProvider'
 import Icon from '@/components/Icon'
 import '../locations/locations.css'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Dubai Car Rental by Occasion | Dates, Gifts & Celebrations',
   description:
     'Plan a Dubai car rental for date nights, romantic getaways, surprise gifts, weddings, family outings and business events. Find practical advice and suitable cars.',
@@ -70,8 +71,8 @@ export default function Page() {
                     />
                   </div>
                   <div>
-                    <h3 lang="en">{page.name}</h3>
-                    <p lang="en">{page.description}</p>
+                    <h3><T>{page.name}</T></h3>
+                    <p><T>{page.description}</T></p>
                     <span>
                       <T>Plan the occasion</T>
                       <Icon name="arrow" size={18} />
@@ -84,11 +85,13 @@ export default function Page() {
       ))}
       <div className="container-lux z-occasion-image-note">
         <p>
-          Occasion imagery sets the scene; vehicle colour previews show the cars offered for rental. Venue
-          bookings, gifts and event services are not included in the vehicle rate.
+          <T>Occasion imagery sets the scene; vehicle colour previews show the cars offered for rental. Venue
+          bookings, gifts and event services are not included in the vehicle rate.</T>
         </p>
-        <Link href="/image-credits">Image credits and illustration details</Link>
+        <Link href="/image-credits"><T>Image credits and illustration details</T></Link>
       </div>
     </div>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

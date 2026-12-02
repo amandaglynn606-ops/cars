@@ -1,6 +1,6 @@
 'use client'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import Link from '@/components/LocalizedLink'
+import { usePathname } from '@/components/LocalizedNavigation'
 import NavigationDropdown from './NavigationDropdown'
 import NavigationHeading from './NavigationHeading'
 import Icon from './Icon'

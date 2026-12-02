@@ -1,5 +1,6 @@
+import { localizedMetadata } from '@/lib/language-server'
 ﻿import PartnerLanding from '@/components/PartnerLanding'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Consign your car with Zavi',
   description:
     'Apply to consign your car with Zavi. Share your vehicle details and discuss rental potential, management and consignment terms.',
@@ -8,3 +9,5 @@ export const metadata = {
 export default function Page() {
   return <PartnerLanding type="consignment" />
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

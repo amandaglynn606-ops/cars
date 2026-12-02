@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { isSeoLanguage, languagePath, splitLanguagePath } from '@/lib/language-routing'
 import {
   languages,
   validLanguage,
@@ -53,6 +54,11 @@ export default function RegionalProvider({
     if (!validLanguage(value) || busy) return
     setBusy(true)
     setError('')
+    remember('zavi-language', value)
+    if (isSeoLanguage(value) || splitLanguagePath(location.pathname).language !== 'en') {
+      location.assign(languagePath(location.pathname, value) + location.search + location.hash)
+      return
+    }
     try {
       let next = dictionaries.get(value)
       if (!next) {

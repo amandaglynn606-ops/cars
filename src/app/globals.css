@@ -10,16 +10,26 @@
   font-size: 11px;
 }
 .z-regional-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   justify-content: space-between;
-  min-height: 40px;
+  min-height: 66px;
   gap: 16px;
+}
+.z-topbar-logo {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  padding-block: 8px;
 }
 .z-regional-controls {
   display: flex;
   align-items: center;
   gap: 24px;
+  grid-column: 3;
+  justify-self: end;
+  min-width: 0;
 }
 .z-regional-controls label {
   display: flex;
@@ -101,12 +111,13 @@ html:not([lang='en']) .z-header-cta {
     display: none;
   }
   .z-regional-controls {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    width: 100%;
-    justify-content: space-between;
-    gap: 12px;
+    display: contents;
   }
+  .z-regional-controls label { grid-row: 1; min-width: 0; }
+  .z-regional-controls label:first-child { grid-column: 1; }
+  .z-regional-controls label:last-child { grid-column: 3; }
+  .z-topbar-logo .zavi-logo { font-size: 34px; }
+  .z-regional-inner { gap: 10px; }
   .z-regional-controls select {
     width: 100%;
     max-width: 100%;
@@ -2505,15 +2516,10 @@ html.lenis body {
   max-width: none;
 }
 
-/* Equal side columns keep the logo on the centre of the viewport. */
+/* The centered logo sits in the top bar; this row holds navigation and actions. */
 .z-header .z-header-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-}
-.z-header .z-nav-logo {
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: center;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
 }
 .z-header .z-desktop-nav {
   grid-column: 1;
@@ -2521,7 +2527,7 @@ html.lenis body {
   min-width: 0;
 }
 .z-header .z-header-actions {
-  grid-column: 3;
+  grid-column: 2;
   grid-row: 1;
   width: 100%;
   min-width: 0;
@@ -2579,9 +2585,10 @@ html.lenis body {
   }
 }
 @media (max-width: 1000px) {
+  .z-header .z-header-inner { grid-template-columns: auto minmax(0, 1fr); }
   .z-header .z-header-actions {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    grid-column: 2;
+    grid-row: 1;
   }
   .z-header .z-nav-search-wrap {
     max-width: none;

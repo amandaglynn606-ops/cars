@@ -3,6 +3,11 @@ import { stripTypeScriptTypes } from 'node:module'
 import { createRequire } from 'node:module'
 import { pathToFileURL } from 'node:url'
 export async function moduleURL(file, replacements = {}) {
+  if (file === 'src/app/sitemap.ts') replacements = {
+    ...replacements,
+    '@/lib/seo-pages': await moduleURL('src/lib/seo-pages.ts', replacements),
+    '@/lib/language-routing': await moduleURL('src/lib/language-routing.ts'),
+  }
   let code = stripTypeScriptTypes(await readFile(file, 'utf8'), { mode: 'strip' }).replace(
     /import ['"]server-only['"];?/g,
     '',

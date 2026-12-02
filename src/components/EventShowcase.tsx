@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { gsap } from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { rentalEvents } from '@/lib/home-rentals'
@@ -96,7 +96,7 @@ export default function EventShowcase() {
                 <p className="z-event-calendar">
                   <Icon name="calendar" size={16} />
                   {event.date ? (
-                    <time dateTime={event.date}>{event.dateLabel}</time>
+                    <time dateTime={event.date}><T>{event.dateLabel}</T></time>
                   ) : (
                     <T>{event.dateLabel}</T>
                   )}

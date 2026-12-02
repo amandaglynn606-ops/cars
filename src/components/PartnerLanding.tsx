@@ -1,4 +1,4 @@
-﻿import Link from 'next/link'
+﻿import Link from '@/components/LocalizedLink'
 import PartnershipForm from './PartnershipForm'
 import EnquiryFallback from './EnquiryFallback'
 import { siteConfig } from '@/lib/config'

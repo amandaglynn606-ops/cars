@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import type { EventExperience } from '@/lib/event-experiences'
 export default function EventGallery({ images }: { images: EventExperience['gallery'] }) {
+  const { t } = useRegional()
   const dialog = useRef<HTMLDialogElement>(null)
   const [selected, setSelected] = useState(0)
   const [open, setOpen] = useState(false)
@@ -30,17 +31,17 @@ export default function EventGallery({ images }: { images: EventExperience['gall
                 setOpen(true)
               }}
             >
-              <Image src={photo.src} alt={photo.alt} fill sizes="(max-width:700px) 100vw,50vw" />
+              <Image src={photo.src} alt={t(photo.alt)} fill sizes="(max-width:700px) 100vw,50vw" />
               <span aria-hidden="true">↗</span>
             </button>
-            <figcaption>{photo.caption}</figcaption>
+            <figcaption><T>{photo.caption}</T></figcaption>
           </figure>
         ))}
       </div>
       <dialog
         ref={dialog}
         className="z-event-lightbox"
-        aria-label="Event photo gallery"
+        aria-label={t('Event photo gallery')}
         onClose={() => setOpen(false)}
         onClick={(event) => {
           if (event.target === dialog.current) dialog.current.close()
@@ -56,25 +57,25 @@ export default function EventGallery({ images }: { images: EventExperience['gall
               type="button"
               autoFocus
               className="z-event-lightbox-close"
-              aria-label="Close photo gallery"
+              aria-label={t('Close photo gallery')}
               onClick={() => dialog.current?.close()}
             >
               ×
             </button>
             <div className="z-event-lightbox-image">
-              <Image src={images[selected].src} alt={images[selected].alt} fill sizes="92vw" />
+              <Image src={images[selected].src} alt={t(images[selected].alt)} fill sizes="92vw" />
             </div>
             <div className="z-event-lightbox-controls">
-              <button type="button" aria-label="Previous photo" onClick={() => move(-1)}>
+              <button type="button" aria-label={t('Previous photo')} onClick={() => move(-1)}>
                 ←
               </button>
               <p>
-                {images[selected].caption}
+                <T>{images[selected].caption}</T>
                 <small>
                   {selected + 1} / {images.length}
                 </small>
               </p>
-              <button type="button" aria-label="Next photo" onClick={() => move(1)}>
+              <button type="button" aria-label={t('Next photo')} onClick={() => move(1)}>
                 →
               </button>
             </div>
@@ -84,3 +85,5 @@ export default function EventGallery({ images }: { images: EventExperience['gall
     </>
   )
 }
+
+import { T, useRegional } from '@/components/RegionalProvider'

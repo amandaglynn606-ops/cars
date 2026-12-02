@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname } from '@/components/LocalizedNavigation'
 import { gsap } from 'gsap'
 import Icon from './Icon'
 import { T } from './RegionalProvider'

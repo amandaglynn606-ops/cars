@@ -1,7 +1,7 @@
 'use client'
 import { useState, type FormEvent } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import type { Car, RentalPeriod } from '@/lib/types'
 import { carHref, monthlyCarHref, todayDubai } from '@/lib/catalogue'
 import { useBookingContact } from './BookingContactProvider'
@@ -287,7 +287,7 @@ export default function BookingForm({
                   <ul>
                     {files.map((file, index) => (
                       <li key={index}>
-                        {file.name} · {(file.size / 1024 / 1024).toFixed(1)} MB
+                        {file.name} · {(file.size / 1024 / 1024).toFixed(1)} <T>MB</T>
                       </li>
                     ))}
                   </ul>

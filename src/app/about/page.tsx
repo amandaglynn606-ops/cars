@@ -1,8 +1,9 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import Image from 'next/image'
 import { getAllCars, getBrands, getFeaturedCars } from '@/lib/fleet'
 import Icon from '@/components/Icon'
-export const metadata = {
+ const sourceMetadata = {
   title: 'About Zavi',
   description:
     'Learn how to review cars and request a rental with Zavi, including availability, quotes and booking confirmation.',
@@ -107,3 +108,5 @@ export default function Page() {
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

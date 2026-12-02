@@ -34,6 +34,9 @@ const replacements = {
     './format': await moduleURL('src/lib/format.ts'),
   }),
 }
+replacements['@/components/LocalizedNavigation'] = replacements['next/navigation']
+replacements['@/components/LocalizedLink'] = replacements['next/link']
+replacements['@/components/RegionalProvider'] = replacements['./RegionalProvider']
 async function component(file) {
   let source = ts.transpileModule(await readFile(file, 'utf8'), {
     compilerOptions: {

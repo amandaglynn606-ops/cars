@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, type ComponentPropsWithoutRef, type ElementType } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname } from '@/components/LocalizedNavigation'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'

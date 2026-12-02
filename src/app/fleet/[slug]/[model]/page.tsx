@@ -1,5 +1,8 @@
+import { localizedMetadata } from '@/lib/language-server'
 import VehicleDetail, { vehicleMetadata, type VehicleDetailProps } from '@/components/VehicleDetail'
-export const generateMetadata = (props: VehicleDetailProps) => vehicleMetadata(props)
+ const sourceMetadata = (props: VehicleDetailProps) => vehicleMetadata(props)
 export default function Page(props: VehicleDetailProps) {
   return <VehicleDetail {...props} />
 }
+
+export async function generateMetadata(...args: Parameters<typeof sourceMetadata>) { return localizedMetadata(await sourceMetadata(...args)) }

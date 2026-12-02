@@ -1,8 +1,9 @@
+import { localizedMetadata } from '@/lib/language-server'
 import { notFound } from 'next/navigation'
 import { findOccasion } from '@/lib/occasion-pages'
 import LandingDetail from '@/components/LandingDetail'
 export const dynamic = 'force-dynamic'
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+ async function sourceMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params,
     page = findOccasion(slug)
   if (!page) return {}
@@ -31,3 +32,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!occasion) notFound()
   return <LandingDetail occasion={occasion} />
 }
+
+export async function generateMetadata(...args: Parameters<typeof sourceMetadata>) { return localizedMetadata(await sourceMetadata(...args)) }

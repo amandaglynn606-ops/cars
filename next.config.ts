@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // Keep complete localized metadata in the initial HTML head for every crawler.
+  htmlLimitedBots: /.*/,
+  // Preserve the origin of locale rewrites, including the loopback preview.
+  skipMiddlewareUrlNormalize: true,
   outputFileTracingIncludes: {
     '/*': ['./data/fleet.json', './public/locales/*.json'],
   },

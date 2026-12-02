@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import Icon from './Icon'
 import { T } from './RegionalProvider'
 export default function NavigationHeading({

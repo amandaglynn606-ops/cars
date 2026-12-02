@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import FleetBrowser from '@/components/FleetBrowser'
 import { T } from '@/components/RegionalProvider'
 import { getAllCars } from '@/lib/fleet'
@@ -6,7 +7,7 @@ import { monthlyRentalCars } from '@/lib/home-rentals'
 import Icon from '@/components/Icon'
 import './monthly.css'
 
-export const metadata = {
+ const sourceMetadata = {
   title: 'Monthly Luxury Car Rental in Dubai | 30-Day Offers',
   description:
     'Explore monthly luxury car rentals in Dubai. Save 20% against 30 daily rentals, browse every available model and request a quote for delivery and mileage.',
@@ -85,3 +86,5 @@ export default function MonthlyRentalsPage() {
     </div>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

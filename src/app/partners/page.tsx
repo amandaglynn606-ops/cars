@@ -1,9 +1,11 @@
+import { localDestination } from '@/lib/language-server'
+import { localizedMetadata } from '@/lib/language-server'
 ﻿import { redirect } from 'next/navigation'
 import PartnerPaths from '@/components/PartnerPaths'
 import PartnerMotion from '@/components/PartnerMotion'
 import { T } from '@/components/RegionalProvider'
 import './partners.css'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Earn with Zavi | Car consignment & rental agency partnerships',
   description:
     'Consign your own car or apply for a monthly subscription to display your rental agency fleet on Zavi.',
@@ -11,8 +13,8 @@ export const metadata = {
 }
 export default async function Page({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams
-  if (type === 'consignment') redirect('/partners/consign-your-car')
-  if (type === 'business') redirect('/partners/rental-agencies')
+  if (type === 'consignment') redirect(await localDestination('/partners/consign-your-car'))
+  if (type === 'business') redirect(await localDestination('/partners/rental-agencies'))
   return (
     <PartnerMotion className="container-lux z-section z-partner-hub">
       <header className="z-partner-hero">
@@ -38,3 +40,5 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     </PartnerMotion>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

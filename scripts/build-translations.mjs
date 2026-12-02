@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { partnershipRows } from './partnership-translations.mjs'
 import { landingRows } from './landing-translations.mjs'
 const codes = ['ar', 'ru', 'tr', 'de', 'nl', 'az', 'ka', 'it', 'fr', 'uk']
@@ -278,7 +278,9 @@ const aliases = {
 for (const code of codes) {
   for (const [key, source] of Object.entries(aliases))
     dictionaries[code][key] = (key.startsWith('/') ? '/ ' : '') + dictionaries[code][source]
-  await writeFile(`public/locales/${code}.json`, JSON.stringify(dictionaries[code], null, 2) + '\n')
+  // Keep the detailed guide and SEO translations when rebuilding shared UI copy.
+  const existing = JSON.parse(await readFile(`public/locales/${code}.json`, 'utf8').catch(() => '{}'))
+  await writeFile(`public/locales/${code}.json`, JSON.stringify({ ...existing, ...dictionaries[code] }, null, 2) + '\n')
 }
 console.log(
   `Built ${codes.length} languages with ${Object.keys(dictionaries.ar).length} entries each.`,

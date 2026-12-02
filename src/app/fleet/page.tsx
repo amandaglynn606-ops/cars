@@ -1,8 +1,9 @@
+import { localizedMetadata } from '@/lib/language-server'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import FleetBrowser from '@/components/FleetBrowser'
 import { getAllCars } from '@/lib/fleet'
-export const metadata: Metadata = {
+ const sourceMetadata: Metadata = {
   title: 'The Zavi Fleet',
   description:
     'Explore the Zavi fleet. Explore luxury cars, supercars and SUVs by brand, model, category and daily rental price.',
@@ -40,3 +41,5 @@ export default function FleetPage() {
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

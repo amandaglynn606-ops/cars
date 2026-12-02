@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import type { Car } from '@/lib/types'
 import { carHref } from '@/lib/catalogue'

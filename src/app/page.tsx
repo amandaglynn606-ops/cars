@@ -1,3 +1,4 @@
+import { localizedMetadata } from '@/lib/language-server'
 ﻿import Hero from '@/components/Hero'
 import HomeRentalPlans from '@/components/HomeRentalPlans'
 import Icon from '@/components/Icon'
@@ -11,7 +12,7 @@ import path from 'node:path'
 import { getAllCars, getFeaturedCars, getBrands, categorySlug } from '@/lib/fleet'
 import './home.css'
 
-export const metadata = {
+ const sourceMetadata = {
   title: 'Luxury Car Rental Dubai | Daily & Monthly Rentals | Zavi',
   description:
     'Explore luxury cars in Dubai by brand. Explore daily rates, save 20% on a 30-day rental and plan a car for UAE events. Request availability and delivery.',
@@ -215,3 +216,5 @@ export default function Home() {
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

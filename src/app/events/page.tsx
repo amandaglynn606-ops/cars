@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import Image from 'next/image'
 import { rentalEvents } from '@/lib/home-rentals'
 import { eventGuides, eventHref } from '@/lib/event-guides'
@@ -6,7 +7,7 @@ import { T } from '@/components/RegionalProvider'
 import Icon from '@/components/Icon'
 import SingleLineHeading from '@/components/SingleLineHeading'
 import './events.css'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Luxury Car Rental for UAE Events',
   description:
     'Plan a luxury car rental for Abu Dhabi F1, Dubai World Cup and major concerts in Dubai and Abu Dhabi. Explore event-specific driving and delivery guidance.',
@@ -62,3 +63,5 @@ export default function EventsPage() {
     </div>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

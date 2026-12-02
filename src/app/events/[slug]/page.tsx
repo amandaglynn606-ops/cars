@@ -1,4 +1,5 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import Image from 'next/image'
 import SingleLineHeading from '@/components/SingleLineHeading'
 import { notFound } from 'next/navigation'
@@ -15,7 +16,7 @@ import '../events.css'
 
 const findEvent = (slug: string) =>
   rentalEvents.find((event) => eventHref(event.slug) === '/events/' + slug)
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+ async function sourceMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const event = findEvent((await params).slug)
   if (!event) return { title: 'Event not found' }
   const guide = eventGuides[event.slug]
@@ -137,7 +138,7 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
           <Image src={event.image} alt={event.imageAlt} fill priority sizes="100vw" />
         </div>
         <figcaption className="container-lux">
-          {isRace ? 'Racing at Meydan · archive photograph from Dubai Racing Club' : event.imageAlt}
+          <T>{isRace ? 'Racing at Meydan · archive photograph from Dubai Racing Club' : event.imageAlt}</T>
         </figcaption>
       </figure>
       <div className="container-lux">
@@ -207,10 +208,10 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
                     />
                   </a>
                   <div className="z-event-artist-copy">
-                    <p className="z-kicker">{artist.date}</p>
+                    <p className="z-kicker"><T>{artist.date}</T></p>
                     <h3>{artist.name}</h3>
-                    <p className="z-event-artist-venue">{artist.venue}</p>
-                    <p>{artist.description}</p>
+                    <p className="z-event-artist-venue"><T>{artist.venue}</T></p>
+                    <p><T>{artist.description}</T></p>
                     <a
                       href={artist.ticket}
                       target="_blank"
@@ -245,11 +246,11 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
           <div className="z-event-timeline">
             {experience.schedule.map((row) => (
               <article key={row.day}>
-                <p className="z-event-timeline-date">{row.day}</p>
+                <p className="z-event-timeline-date"><T>{row.day}</T></p>
                 <div>
-                  <h3>{row.activity}</h3>
-                  <p className="z-event-timeline-venue">{row.venue}</p>
-                  <p>{row.note}</p>
+                  <h3><T>{row.activity}</T></h3>
+                  <p className="z-event-timeline-venue"><T>{row.venue}</T></p>
+                  <p><T>{row.note}</T></p>
                 </div>
               </article>
             ))}
@@ -285,8 +286,8 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
             {experience.visit.map((item, index) => (
               <article key={item.heading}>
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                <h3>{item.heading}</h3>
-                <p>{item.text}</p>
+                <h3><T>{item.heading}</T></h3>
+                <p><T>{item.text}</T></p>
               </article>
             ))}
           </div>
@@ -296,13 +297,13 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
             <T>From the organisers</T>
           </p>
           <p>
-            Information checked 20 September 2026. Programmes, prices and access arrangements can
-            change.
+            <T>Information checked 20 September 2026. Programmes, prices and access arrangements can
+            change.</T>
           </p>
           <div>
             {experience.sources.map((source) => (
               <a key={source.url} href={source.url} target="_blank" rel="noreferrer">
-                {source.label}
+                <T>{source.label}</T>
                 <Icon name="arrow" size={14} />
               </a>
             ))}
@@ -342,10 +343,10 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
             {[...specificQuestions, ...guide.questions].map(([question, answer]) => (
               <details key={question}>
                 <summary>
-                  <span>{question}</span>
+                  <span><T>{question}</T></span>
                   <Icon name="plus" size={18} />
                 </summary>
-                <p>{answer}</p>
+                <p><T>{answer}</T></p>
               </details>
             ))}
           </div>
@@ -381,8 +382,8 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
                     sizes="(max-width:640px) 100vw,33vw"
                   />
                 </span>
-                <span className="z-kicker">{item.dateLabel}</span>
-                <strong>{item.name}</strong>
+                <span className="z-kicker"><T>{item.dateLabel}</T></span>
+                <strong><T>{item.name}</T></strong>
                 <Icon name="arrow" size={18} />
               </Link>
             ))}
@@ -391,3 +392,5 @@ export default async function EventRentalPage({ params }: { params: Promise<{ sl
     </PartnerMotion>
   )
 }
+
+export async function generateMetadata(...args: Parameters<typeof sourceMetadata>) { return localizedMetadata(await sourceMetadata(...args)) }

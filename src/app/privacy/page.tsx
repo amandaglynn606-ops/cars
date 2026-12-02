@@ -1,4 +1,5 @@
-export const metadata = {
+import { localizedMetadata } from '@/lib/language-server'
+ const sourceMetadata = {
   title: 'Privacy',
   description:
     'How Zavi uses reservation details, browser storage and administrator cookies, and how to request a correction or removal of your details.',
@@ -61,3 +62,5 @@ export default function Page() {
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

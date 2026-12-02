@@ -18,8 +18,11 @@ import { cookies } from 'next/headers'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import RegionalProvider from '@/components/RegionalProvider'
-import { validLanguage, validCurrency, type ExchangeRates } from '@/lib/regions'
+import { languages, validCurrency, type ExchangeRates } from '@/lib/regions'
 import { getExchangeRates } from '@/lib/exchange'
+import { languageContext, localizedMetadata } from '@/lib/language-server'
+import { languagePath } from '@/lib/language-routing'
+import SiteSchema from '@/components/SiteSchema'
 const qiswah = localFont({
   src: '../fonts/Qiswah.woff2',
   variable: '--font-qiswah',
@@ -33,8 +36,9 @@ const haymila = localFont({
   weight: '400',
 })
 export const dynamic = 'force-dynamic'
-export const metadata: Metadata = {
+const sourceMetadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: { google: 'f0G71s_SHu235O7vysMA6IilXNP7gCBCar_7tVK0bAg' },
   title: { default: 'Zavi | Luxury Car Rental in Dubai', template: '%s | Zavi' },
   description: siteConfig.description,
   openGraph: {
@@ -46,11 +50,12 @@ export const metadata: Metadata = {
   },
   icons: { icon: '/icon.svg' },
 }
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const preferences = await cookies()
-  const localeCookie = preferences.get('zavi-language')?.value
   const currencyCookie = preferences.get('zavi-currency')?.value
-  const language = validLanguage(localeCookie) ? localeCookie : 'en'
+  const { language: requestLanguage, pathname } = await languageContext()
+  const language = requestLanguage
   const exchange: ExchangeRates = await getExchangeRates()
   const currency =
     validCurrency(currencyCookie) && exchange.rates[currencyCookie] ? currencyCookie : 'AED'
@@ -80,6 +85,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={qiswah.variable + ' ' + haymila.variable}
     >
       <body>
+        <SiteSchema />
+        <noscript>
+          <nav aria-label="Languages" className="container-lux">
+            {languages.map(({ code, name }) => <a key={code} href={languagePath(pathname, code)} lang={code} style={{ marginInlineEnd: 12 }}>{name}</a>)}
+          </nav>
+        </noscript>
         <RegionalProvider
           initialLanguage={language}
           initialCurrency={currency}

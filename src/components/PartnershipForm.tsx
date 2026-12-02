@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import { T, useRegional } from './RegionalProvider'
 import Icon from './Icon'
 import PhoneField from './PhoneField'

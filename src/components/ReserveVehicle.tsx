@@ -1,5 +1,5 @@
 'use client'
-import { useRouter } from 'next/navigation'
+import { useRouter } from '@/components/LocalizedNavigation'
 import type { FormEvent, ReactNode } from 'react'
 import type { Car } from '@/lib/types'
 import { useBookingContact } from './BookingContactProvider'

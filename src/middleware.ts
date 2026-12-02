@@ -1,5 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { splitLanguagePath } from './lib/language-routing'
 export function middleware(request: NextRequest) {
+  const localized = splitLanguagePath(request.nextUrl.pathname)
+  if (localized.language !== 'en' && /^\/(?:admin|api|_next|locales|uploads)(?:\/|$)/.test(localized.path)) return new NextResponse('Not found', { status: 404 })
+  if (localized.path === '/robots.txt') return new NextResponse('Not found', { status: 404, headers: { 'Content-Type': 'text/plain', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' } })
   const nonce = Buffer.from(crypto.randomUUID()).toString('base64')
   const dev = process.env.NODE_ENV !== 'production'
   const policy = [
@@ -16,8 +20,13 @@ export function middleware(request: NextRequest) {
   ].join('; ')
   const headers = new Headers(request.headers)
   headers.set('x-nonce', nonce)
+  headers.set('x-site-language', localized.language)
+  headers.set('x-site-path', localized.path)
   headers.set('Content-Security-Policy', policy)
-  const response = NextResponse.next({ request: { headers } })
+  const rewritten = new URL(request.url)
+  rewritten.pathname = localized.path
+  const response = localized.language === 'en' ? NextResponse.next({ request: { headers } }) : NextResponse.rewrite(rewritten, { request: { headers } })
+  response.headers.set('Content-Language', localized.language)
   response.headers.set('Content-Security-Policy', policy)
   response.headers.set('X-Content-Type-Options', 'nosniff')
   response.headers.set('X-Frame-Options', 'DENY')

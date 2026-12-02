@@ -1,7 +1,8 @@
+import { localizedMetadata } from '@/lib/language-server'
 import { notFound } from 'next/navigation'
 import { findBrandBySlug } from '@/lib/fleet'
 import CollectionPage from '@/components/CollectionPage'
-export async function generateMetadata({ params }: { params: Promise<{ brand: string }> }) {
+ async function sourceMetadata({ params }: { params: Promise<{ brand: string }> }) {
   const { brand } = await params
   const name = findBrandBySlug(brand)
   return {
@@ -17,3 +18,5 @@ export default async function Page({ params }: { params: Promise<{ brand: string
   if (!name) notFound()
   return <CollectionPage name={name} type="brand" />
 }
+
+export async function generateMetadata(...args: Parameters<typeof sourceMetadata>) { return localizedMetadata(await sourceMetadata(...args)) }

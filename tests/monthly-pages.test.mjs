@@ -56,6 +56,8 @@ const replacements = {
     `import React from ${JSON.stringify(reactURL)}; export const T=({children})=>children; export const Price=({amount})=>React.createElement('span',{'data-price':amount},amount)`,
   ),
 }
+replacements['@/components/LocalizedLink'] = replacements['next/link']
+replacements['@/lib/language-server'] = dataURL('export const localDestination=async value=>value; export const translatedSchema=async value=>value')
 let source = ts.transpileModule(await readFile('src/components/VehicleDetail.tsx', 'utf8'), {
   compilerOptions: {
     jsx: ts.JsxEmit.ReactJSX,

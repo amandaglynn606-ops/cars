@@ -1,5 +1,6 @@
+import { localizedMetadata } from '@/lib/language-server'
 import DirectoryPage from '@/components/DirectoryPage'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Rental Car Categories',
   description:
     'Browse Zavi rental cars by category, including SUVs, sports cars, saloons and convertibles. Explore listed vehicles and daily rates.',
@@ -8,3 +9,5 @@ export const metadata = {
 export default function Page() {
   return <DirectoryPage type="category" />
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

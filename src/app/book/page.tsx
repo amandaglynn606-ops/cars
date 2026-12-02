@@ -1,9 +1,10 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import BookingForm from '@/components/BookingForm'
 import SingleLineHeading from '@/components/SingleLineHeading'
 import { getAllCars, getCarBySlug } from '@/lib/fleet'
 import { rentalRequestContext } from '@/lib/home-rentals'
-export const metadata = { title: 'Request a Reservation', robots: { index: false, follow: true } }
+ const sourceMetadata = { title: 'Request a Reservation', robots: { index: false, follow: true } }
 export default async function BookPage({
   searchParams,
 }: {
@@ -47,3 +48,5 @@ export default async function BookPage({
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

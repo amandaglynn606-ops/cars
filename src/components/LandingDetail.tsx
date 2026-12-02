@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import type { LocationPage } from '@/lib/location-pages'
 import { locationHref, locationDescription } from '@/lib/location-routing'
 import { locationPages } from '@/lib/location-pages'
@@ -13,9 +13,11 @@ import FleetBrowser from './FleetBrowser'
 import BookingForm from './BookingForm'
 import { T } from './RegionalProvider'
 import Icon from './Icon'
+import { translatedSchema } from '@/lib/language-server'
+import { headers } from 'next/headers'
 import '@/app/locations/locations.css'
 
-export default function LandingDetail({
+export default async function LandingDetail({
   location,
   occasion,
 }: {
@@ -74,19 +76,21 @@ export default function LandingDetail({
       name: title,
       description: location ? locationDescription(location) : occasion!.description,
       inLanguage: 'en',
-      image: siteConfig.url + media.src,
+      ...(occasion ? { image: siteConfig.url + media.src } : {}),
       isPartOf: { '@type': 'WebSite', name: 'Zavi', url: siteConfig.url },
     },
   ]
   return (
     <div className="z-destination-page">
       <script
+        suppressHydrationWarning
+        nonce={(await headers()).get('x-nonce') || undefined}
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          __html: JSON.stringify(await translatedSchema(structuredData)).replace(/</g, '\\u003c'),
         }}
       />
-      <header className="z-destination-hero container-lux">
+      <header className={'z-destination-hero container-lux' + (location ? ' z-destination-hero-text' : '')}>
         <div className="z-destination-intro">
           <p className="z-kicker">
             <T>
@@ -95,16 +99,16 @@ export default function LandingDetail({
                 : 'The occasion deserves a considered choice'}
             </T>
           </p>
-          <h1 lang="en">{title}</h1>
-          <p className="z-destination-lead" lang="en">
-            {entry.intro}
+          <h1><T>{title}</T></h1>
+          <p className="z-destination-lead">
+            <T>{entry.intro}</T>
           </p>
           <a href="#request-rental" className="z-button">
             <T>Request your dates</T>
             <Icon name="arrow" size={18} />
           </a>
         </div>
-        <figure className="z-destination-visual">
+        {occasion && <figure className="z-destination-visual">
           <Image
             src={media.src}
             alt={occasion?.image.alt || media.caption}
@@ -113,7 +117,7 @@ export default function LandingDetail({
             quality={90}
             priority
           />
-        </figure>
+        </figure>}
       </header>
       <nav className="z-destination-jump container-lux" aria-label="Page sections">
         <a href="#plan-your-rental">
@@ -141,17 +145,17 @@ export default function LandingDetail({
           <T>{location ? 'Plan your arrival' : 'Before the occasion'}</T>
         </h2>
         {occasion && (
-          <div className="z-occasion-guide" lang="en">
+          <div className="z-occasion-guide">
             <article>
-              <h3>{occasion.dubaiHeading}</h3>
-              <p>{occasion.dubaiGuide}</p>
+              <h3><T>{occasion.dubaiHeading}</T></h3>
+              <p><T>{occasion.dubaiGuide}</T></p>
               <Link href={locationHref(occasion.locationSlug)} className="z-text-link">
-                Plan the location <Icon name="arrow" size={16} />
+                <T>Plan the location</T> <Icon name="arrow" size={16} />
               </Link>
             </article>
             <aside>
-              <h3>Choosing the right car</h3>
-              <p>{occasion.carAdvice}</p>
+              <h3><T>Choosing the right car</T></h3>
+              <p><T>{occasion.carAdvice}</T></p>
             </aside>
           </div>
         )}
@@ -161,14 +165,14 @@ export default function LandingDetail({
             <h3>
               <T>{location ? 'Your meeting point' : 'Your schedule'}</T>
             </h3>
-            <p lang="en">{location?.arrival || occasion!.plan}</p>
+            <p><T>{location?.arrival || occasion!.plan}</T></p>
           </article>
           <article>
             <span aria-hidden="true">02</span>
             <h3>
               <T>{location ? 'Choose around your plans' : 'The practical details'}</T>
             </h3>
-            <p lang="en">{location?.planning || occasion!.practical}</p>
+            <p><T>{location?.planning || occasion!.practical}</T></p>
           </article>
           <article>
             <span aria-hidden="true">03</span>
@@ -245,11 +249,11 @@ export default function LandingDetail({
         </h2>
         <div className="z-destination-faq">
           <details open>
-            <summary lang="en">
-              {entry.question}
+            <summary>
+              <T>{entry.question}</T>
               <span aria-hidden="true">+</span>
             </summary>
-            <p lang="en">{entry.answer}</p>
+            <p><T>{entry.answer}</T></p>
           </details>
           <details>
             <summary>
@@ -295,7 +299,7 @@ export default function LandingDetail({
         <div>
           {nearby.map((item) => (
             <Link href={location ? locationHref(item) : '/occasions/' + item.slug} key={item.slug}>
-              {item.name}
+              <T>{item.name}</T>
               <Icon name="arrow" size={18} />
             </Link>
           ))}

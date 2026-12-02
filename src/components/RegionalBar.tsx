@@ -1,7 +1,9 @@
 'use client'
 import { languages, currencies } from '@/lib/regions'
 import { T, useRegional } from './RegionalProvider'
-export default function RegionalBar() {
+import Link from './LocalizedLink'
+import ZaviLogo from './ZaviLogo'
+export default function RegionalBar({ onNavigate }: { onNavigate?: () => void }) {
   const { language, currency, setLanguage, setCurrency, exchange, busy, error, t } = useRegional()
   return (
     <div className="z-regional-bar">
@@ -9,6 +11,9 @@ export default function RegionalBar() {
         <span className="z-regional-note">
           <T>Delivery across the UAE. Charges vary by location.</T>
         </span>
+        <Link href="/" className="z-topbar-logo" aria-label="Zavi" onClick={onNavigate}>
+          <ZaviLogo />
+        </Link>
         <div className="z-regional-controls">
           <label>
             <span className="sr-only">

@@ -1,9 +1,10 @@
+import { localizedMetadata } from '@/lib/language-server'
 import credits from '../../../public/emirates/sources.json'
 import destinationCredits from '../../../public/destinations/sources.json'
 import reviewedCredits from '../../../public/verified-places/sources.json'
 import { T } from '@/components/RegionalProvider'
 import { occasionPages } from '@/lib/occasion-pages'
-export const metadata = { title: 'Photo credits', alternates: { canonical: '/image-credits' } }
+ const sourceMetadata = { title: 'Photo credits', alternates: { canonical: '/image-credits' } }
 export default function Page() {
   const illustrations = [
     ...new Map(
@@ -29,7 +30,7 @@ export default function Page() {
           key={item.original}
           style={{ paddingBlock: 28, borderBottom: '1px solid var(--z-line)' }}
         >
-          <h2 style={{ fontSize: 22, marginBottom: 12 }}>{item.title}</h2>
+          <h2 style={{ fontSize: 22, marginBottom: 12 }}><T>{item.title}</T></h2>
           <p>
             {item.author} ·{' '}
             <a className="z-text-link" href={item.licenseUrl} rel="noreferrer">
@@ -37,32 +38,32 @@ export default function Page() {
             </a>
           </p>
           <p className="z-note" style={{ marginBlock: 12 }}>
-            {item.changes}
+            <T>{item.changes}</T>
           </p>
           <a className="z-text-link" href={item.source} rel="noreferrer">
-            Original photograph and attribution
+            <T>Original photograph and attribution</T>
           </a>
         </article>
       ))}
       <section style={{ marginTop: 48 }} aria-labelledby="illustration-credits">
         <h2 id="illustration-credits" className="font-display display-md">
-          Occasion illustrations
+          <T>Occasion illustrations</T>
         </h2>
         <p className="z-note" style={{ marginBlock: 20 }}>
-          These images were generated with OpenAI image generation for Zavi's occasion-planning
+          <T>These images were generated with OpenAI image generation for Zavi's occasion-planning
           pages. They are Dubai-inspired illustrations, not photographs of actual venues, customer
           events or vehicles available to rent. The skyline and property arrangements are
           illustrative. No pictured flowers, gifts, equipment or venue service is included in a
-          vehicle rate.
+          vehicle rate.</T>
         </p>
         {illustrations.map((item) => (
           <article
             key={item.src}
             style={{ paddingBlock: 18, borderBottom: '1px solid var(--z-line)' }}
           >
-            <h3 style={{ fontSize: 18 }}>{item.caption}</h3>
+            <h3 style={{ fontSize: 18 }}><T>{item.caption}</T></h3>
             <p className="z-note">
-              AI-generated illustration; resized and converted to WebP for this website.
+              <T>AI-generated illustration; resized and converted to WebP for this website.</T>
             </p>
           </article>
         ))}
@@ -70,3 +71,5 @@ export default function Page() {
     </div>
   )
 }
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

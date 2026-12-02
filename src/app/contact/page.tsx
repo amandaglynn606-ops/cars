@@ -1,10 +1,11 @@
-import Link from 'next/link'
+import { localizedMetadata } from '@/lib/language-server'
+import Link from '@/components/LocalizedLink'
 import { getAllCars } from '@/lib/fleet'
 import { hasWhatsapp } from '@/lib/config'
 import ContactActions from '@/components/ContactActions'
 import Icon from '@/components/Icon'
 import { deliveryLocations } from '@/lib/delivery'
-export const metadata = {
+ const sourceMetadata = {
   title: 'Contact Zavi',
   description:
     'Send Zavi your preferred vehicle, rental dates and delivery location. Availability and delivery charges are confirmed with your quote.',
@@ -79,3 +80,5 @@ export default function Page() {
 }
 
 import { T } from '@/components/RegionalProvider'
+
+export async function generateMetadata() { return localizedMetadata(sourceMetadata) }

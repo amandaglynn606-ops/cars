@@ -11,6 +11,12 @@
 .z-destination-intro {
   padding-block: 18px;
 }
+.z-destination-hero-text {
+  grid-template-columns: minmax(0, 1fr);
+}
+.z-destination-hero-text .z-destination-intro {
+  max-width: 980px;
+}
 .z-destination-intro .z-breadcrumb {
   flex-wrap: wrap;
   margin-bottom: 38px;

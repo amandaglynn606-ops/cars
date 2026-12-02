@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useRegional } from './RegionalProvider'
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import Image from 'next/image'
 import type { Car } from '@/lib/types'
 import { categorySlug } from '@/lib/catalogue'

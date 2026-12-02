@@ -158,14 +158,14 @@ export default function PhoneField({ defaultValue = '' }: { defaultValue?: strin
           onChange={(event) => setCode(event.target.value)}
         >
           <option value="" disabled>
-            Country code *
+            <T>Country code *</T>
           </option>
           {countries.map(([name, value]) => (
             <option value={value} key={value}>
               +{value} · {name}
             </option>
           ))}
-          <option value="other">Another country code</option>
+          <option value="other"><T>Another country code</T></option>
         </select>
         <label htmlFor={id + '-number'} className="sr-only">
           <T>Phone number</T>

@@ -1,6 +1,6 @@
 'use client'
-import Link from 'next/link'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import Link from '@/components/LocalizedLink'
+import { usePathname, useRouter, useSearchParams } from '@/components/LocalizedNavigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import ZaviLogo from './ZaviLogo'
 import Icon from './Icon'
@@ -128,11 +128,8 @@ export default function Nav({
   ]
   return (
     <header ref={header} className="z-header">
-      <RegionalBar />
+      <RegionalBar onNavigate={close} />
       <div className="z-header-inner">
-        <Link href="/" className="z-nav-logo" aria-label="Zavi home" onClick={close}>
-          <ZaviLogo />
-        </Link>
         <nav aria-label={t('Main navigation')} className="z-desktop-nav">
           <FleetNavigation
             cars={cars}

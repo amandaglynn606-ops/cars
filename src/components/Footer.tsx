@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/LocalizedLink'
 import ZaviLogo from './ZaviLogo'
 import Icon from './Icon'
 import { T } from './RegionalProvider'
@@ -115,7 +115,7 @@ export default function Footer() {
         </div>
         <div className="z-footer-legal">
           <p>
-            © {new Date().getFullYear()} Zavi. <T>All rights reserved.</T>
+            © {new Date().getFullYear()} <T>Zavi.</T> <T>All rights reserved.</T>
           </p>
           <div>
             <Link href="/privacy">

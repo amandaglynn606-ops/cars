@@ -35,6 +35,8 @@ const haymila = localFont({
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  verification: { google: 'f0G71s_SHu235O7vysMA6IilXNP7gCBCar_7tVK0bAg' },
+  other: { 'geo.region': 'AE', 'geo.placename': 'Dubai, United Arab Emirates' },
   title: { default: 'Zavi | Luxury Car Rental in Dubai', template: '%s | Zavi' },
   description: siteConfig.description,
   openGraph: {

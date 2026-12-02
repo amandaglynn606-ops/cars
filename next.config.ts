@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  htmlLimitedBots: /.*/,
   outputFileTracingIncludes: {
     '/*': ['./data/fleet.json', './public/locales/*.json'],
   },

@@ -74,7 +74,7 @@ export default function LandingDetail({
       name: title,
       description: location ? locationDescription(location) : occasion!.description,
       inLanguage: 'en',
-      image: siteConfig.url + media.src,
+      ...(occasion ? { image: siteConfig.url + media.src } : {}),
       isPartOf: { '@type': 'WebSite', name: 'Zavi', url: siteConfig.url },
     },
   ]
@@ -86,7 +86,7 @@ export default function LandingDetail({
           __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
-      <header className="z-destination-hero container-lux">
+      <header className={'z-destination-hero container-lux' + (location ? ' z-destination-hero-text' : '')}>
         <div className="z-destination-intro">
           <p className="z-kicker">
             <T>
@@ -104,7 +104,7 @@ export default function LandingDetail({
             <Icon name="arrow" size={18} />
           </a>
         </div>
-        <figure className="z-destination-visual">
+        {occasion && <figure className="z-destination-visual">
           <Image
             src={media.src}
             alt={occasion?.image.alt || media.caption}
@@ -113,7 +113,7 @@ export default function LandingDetail({
             quality={90}
             priority
           />
-        </figure>
+        </figure>}
       </header>
       <nav className="z-destination-jump container-lux" aria-label="Page sections">
         <a href="#plan-your-rental">

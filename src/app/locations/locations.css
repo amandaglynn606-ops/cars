@@ -15,7 +15,13 @@
   grid-template-columns: minmax(0, 1fr);
 }
 .z-destination-hero-text .z-destination-intro {
+  width: 100%;
   max-width: 980px;
+  margin-inline: auto;
+  text-align: center;
+}
+.z-destination-hero-text .z-destination-lead {
+  margin-inline: auto;
 }
 .z-destination-intro .z-breadcrumb {
   flex-wrap: wrap;

@@ -1,9 +1,9 @@
 'use client'
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { regionalNumber } from '@/lib/regional-number'
 import { isSeoLanguage, languagePath, splitLanguagePath } from '@/lib/language-routing'
 import {
-  languages,
   validLanguage,
   validCurrency,
   type Language,
@@ -98,9 +98,7 @@ export default function RegionalProvider({
     return text
   }
   const rate = exchange.rates[currency] || 1
-  const intl = languages.find((l) => l.code === language)!.intl
-  const formatter = useMemo(() => new Intl.NumberFormat(intl, { maximumFractionDigits: 2 }), [intl])
-  const money = (aed: number) => `${currency} ${formatter.format(aed * rate)}`
+  const money = (aed: number) => `${currency} ${regionalNumber(aed * rate, language)}`
   return (
     <RegionalContext.Provider
       value={{

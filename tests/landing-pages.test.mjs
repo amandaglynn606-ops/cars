@@ -138,7 +138,7 @@ test('the sitemap includes every occasion canonical URL exactly once', async () 
   const configURL = await moduleURL('src/lib/config.ts')
   const { siteConfig } = await import(configURL)
   const { default: sitemap } = await import(
-    await moduleURL('src/app/sitemap.ts', {
+    await moduleURL('src/lib/sitemap.ts', {
       '@/lib/fleet': stub,
       '@/lib/catalogue': stub,
       '@/lib/config': configURL,

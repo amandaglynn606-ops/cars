@@ -1,9 +1,10 @@
-import { seoLanguages } from '@/lib/language-routing'
-import { siteConfig } from '@/lib/config'
+import sitemap from '@/lib/sitemap'
+import { sitemapResponse } from '@/lib/sitemap-xml'
+
+export const dynamic = 'force-dynamic'
 
 export function GET() {
-  const entries = seoLanguages.map(code => `<sitemap><loc>${siteConfig.url}/sitemap/${code}.xml</loc></sitemap>`).join('')
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}</sitemapindex>`, {
-    headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },
-  })
+  // Keep the complete URL list below Vercel's response limit. Reciprocal
+  // hreflang remains in every page head and the per-language sitemaps.
+  return sitemapResponse(sitemap(), false)
 }

@@ -113,7 +113,7 @@ test('old monthly query links redirect to the dedicated route and unknown monthl
 test('monthly catalogue and vehicle URLs appear exactly once in the sitemap', async () => {
   const { siteConfig } = await import(configURL)
   const { default: sitemap } = await import(
-    await moduleURL('src/app/sitemap.ts', {
+    await moduleURL('src/lib/sitemap.ts', {
       '@/lib/fleet': fleetURL,
       '@/lib/catalogue': catalogueURL,
       '@/lib/config': configURL,

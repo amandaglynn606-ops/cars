@@ -12,7 +12,7 @@ export function middleware(request: NextRequest) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self' https://zavi-rental-inquiries.powerhaus-preview.workers.dev",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

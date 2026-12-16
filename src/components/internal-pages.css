@@ -27,6 +27,13 @@
 }
 .z-internal-page .z-destination-visual {
   min-height: 360px;
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .z-internal-page .z-destination-visual {
+    min-height: 0;
+  }
 }
 .z-internal-page .z-hero-row,
 .z-internal-page .z-section-heading {

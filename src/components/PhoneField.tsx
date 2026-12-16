@@ -145,7 +145,7 @@ export default function PhoneField({ defaultValue = '' }: { defaultValue?: strin
       <legend>
         <T>Phone / WhatsApp</T> *
       </legend>
-      <div className="z-phone-controls">
+      <div className="z-phone-controls" dir="ltr">
         <label htmlFor={id + '-code'} className="sr-only">
           <T>Country code</T>
         </label>
@@ -179,7 +179,15 @@ export default function PhoneField({ defaultValue = '' }: { defaultValue?: strin
           autoComplete="tel-national"
           required
           value={number}
-          onChange={(event) => setNumber(event.target.value)}
+          onChange={(event) => {
+            const raw=event.target.value.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)%16)).replace(/^00/,'+')
+            const international=raw.replace(/[ ()-]/g,'')
+            const match=countries.find(([,prefix])=>international.startsWith('+'+prefix))
+            if(match){
+              setCode(match[1])
+              setNumber(international.slice(match[1].length+1))
+            }else setNumber(raw)
+          }}
           pattern={'[0-9](?:[ ()\\-]*[0-9]){4,13}'}
           maxLength={20}
           placeholder="50 123 4567"

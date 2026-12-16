@@ -52,41 +52,43 @@ async function component(file) {
   return (await import(dataURL(source))).default
 }
 const PhoneField = await component('src/components/PhoneField.tsx')
-// Use the actual shared phone component when rendering the booking steps.
+// Use the actual shared phone component when rendering the enquiry forms.
 globalThis.bookingTestPhoneField = PhoneField
 replacements['./PhoneField'] = dataURL('export default globalThis.bookingTestPhoneField')
+
+replacements['./LocalizedLink'] = replacements['next/link']
+globalThis.bookingTestEnquiry = await component('src/components/EnquiryForm.tsx')
+replacements['./EnquiryForm'] = dataURL('export default globalThis.bookingTestEnquiry')
 const Reserve = await component('src/components/ReserveVehicle.tsx')
 const Booking = await component('src/components/BookingForm.tsx')
+const Partner = await component('src/components/PartnershipForm.tsx')
 const [car] = JSON.parse(await readFile('data/fleet.json', 'utf8'))
-test('vehicle-page first step collects only contact details, with dates and documents deferred', () => {
-  globalThis.bookingTestContact = null
-  const html = renderToStaticMarkup(React.createElement(Reserve, { car, reservations: [] }))
-  for (const field of ['name', 'email', 'phone'])
-    assert.equal((html.match(new RegExp('name="' + field + '"', 'g')) || []).length, 1)
-  assert.ok(!html.includes('type="date"'))
-  assert.ok(!html.includes('name="location"'))
-  assert.ok(!html.includes('type="file"'))
-  assert.ok(html.includes('Continue to reservation'))
-})
-test('reservation second step carries contact details without repeating inputs, and accepts a custom address and documents', () => {
-  globalThis.bookingTestContact = {
-    vehicleId: car.id,
-    name: 'Test Driver',
-    email: 'driver@example.invalid',
-    phone: '+971545974005',
-  }
-  const html = renderToStaticMarkup(React.createElement(Booking, { cars: [car], initialCar: car }))
-  for (const field of ['name', 'email', 'phone']) assert.ok(!html.includes('name="' + field + '"'))
-  assert.ok(html.includes('driver@example.invalid'))
-  assert.equal((html.match(/type="date"/g) || []).length, 2)
-  assert.ok(html.includes('name="location"'))
-  assert.ok(html.includes('type="file"'))
-  assert.ok(html.includes('.pdf,.jpg,.jpeg'))
-  assert.ok(html.includes('Edit contact details'))
-})
-test('a direct visit or refreshed booking can start with contact details without losing access to the flow', () => {
-  globalThis.bookingTestContact = null
-  const html = renderToStaticMarkup(React.createElement(Booking, { cars: [car], initialCar: car }))
-  assert.ok(html.includes('name="email"'))
-  assert.ok(!html.includes('type="date"'))
-})
+for (const [view, component, props] of [
+  ['vehicle', Reserve, { car }],
+  ['booking', Booking, { cars: [car], initialCar: car }],
+  ['direct enquiry', Booking, { cars: [car] }],
+  ['contact', globalThis.bookingTestEnquiry, { kind: 'contact' }],
+  ['agency', Partner, { initialType: 'business' }],
+  ['consignment', Partner, { initialType: 'consignment' }],
+]) {
+  test(
+    view + ' collects required contact details in one step with an international calling code',
+    () => {
+      const html = renderToStaticMarkup(React.createElement(component, props))
+      assert.equal(html.split('<form ').length, 2)
+      for (const field of ['name', 'email', 'countryCode', 'nationalPhone']) {
+        assert.equal(html.split('name="' + field + '"').length, 2)
+        const control = html.match(new RegExp('<(?:input|select) [^>]*name="' + field + '"[^>]*>'))
+        assert.ok(control?.[0].includes('required'), field)
+      }
+      assert.match(html, /name="phone"/)
+      assert.ok(
+        html.includes('name="message"') &&
+          !html.split('name="message"')[1].split('>')[0].includes('required'),
+      )
+      assert.doesNotMatch(html, /type="date"|name="location"|type="file"|Continue to reservation/)
+      assert.ok(html.includes('Send enquiry'))
+      if (view === 'booking') assert.ok(html.includes(car.name))
+    },
+  )
+}

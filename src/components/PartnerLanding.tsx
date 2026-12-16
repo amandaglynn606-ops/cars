@@ -1,7 +1,5 @@
 ﻿import Link from '@/components/LocalizedLink'
 import PartnershipForm from './PartnershipForm'
-import EnquiryFallback from './EnquiryFallback'
-import { siteConfig } from '@/lib/config'
 import PartnerMotion from './PartnerMotion'
 import Icon from './Icon'
 import { T } from './RegionalProvider'
@@ -82,7 +80,7 @@ const content = {
       ],
       [
         'Can we ask about rental leads?',
-        'Yes. Choose rental leads in the form if that is your priority. Lead handover and any separate charges are agreed with your agency; bookings and enquiry volumes are not guaranteed.',
+        'Yes. Mention rental leads in your message if that is your priority. Lead handover and any separate charges are agreed with your agency; bookings and enquiry volumes are not guaranteed.',
       ],
     ],
     asideTitle: '',
@@ -155,22 +153,7 @@ export default function PartnerLanding({ type }: { type: PartnershipType }) {
             </div>
           </aside>
         )}
-        {process.env.VERCEL === '1' ? (
-          <EnquiryFallback
-            href={
-              'https://wa.me/' +
-              siteConfig.whatsappNumber +
-              '?text=' +
-              encodeURIComponent(
-                type === 'consignment'
-                  ? 'Hello Zavi, I would like to discuss consigning my car.'
-                  : 'Hello Zavi, I would like to discuss an agency partnership.',
-              )
-            }
-          />
-        ) : (
-          <PartnershipForm key={type} initialType={type} />
-        )}
+        <PartnershipForm key={type} initialType={type} />
       </section>
       {type === 'consignment' && (
         <>

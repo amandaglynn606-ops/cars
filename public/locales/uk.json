@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "Повідомлення (необов’язково)",
+  "Vehicle (optional)": "Автомобіль (необов’язково)",
+  "HyperHive receives your enquiry for Zavi.": "HyperHive отримує ваш запит від імені Zavi.",
+  "Check the country code and phone number.": "Перевірте код країни та номер телефону.",
+  "Check your email address.": "Перевірте адресу електронної пошти.",
+  "Check your details and remove any links.": "Перевірте дані та видаліть посилання.",
+  "Unable to send. Please try again.": "Не вдалося надіслати. Спробуйте ще раз.",
+  "Leave your details for availability and a quote.": "Залиште контактні дані, щоб дізнатися про наявність і ціну.",
   "Language": "Мова",
   "Currency": "Валюта",
   "Dubai, United Arab Emirates": "Дубай, ОАЕ",

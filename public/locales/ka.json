@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "შეტყობინება (არასავალდებულო)",
+  "Vehicle (optional)": "ავტომობილი (არასავალდებულო)",
+  "HyperHive receives your enquiry for Zavi.": "HyperHive იღებს თქვენს მოთხოვნას Zavi-ს სახელით.",
+  "Check the country code and phone number.": "შეამოწმეთ ქვეყნის კოდი და ტელეფონის ნომერი.",
+  "Check your email address.": "შეამოწმეთ ელფოსტის მისამართი.",
+  "Check your details and remove any links.": "შეამოწმეთ მონაცემები და წაშალეთ ბმულები.",
+  "Unable to send. Please try again.": "გაგზავნა ვერ მოხერხდა. სცადეთ ხელახლა.",
+  "Leave your details for availability and a quote.": "დატოვეთ საკონტაქტო მონაცემები ფასისა და ხელმისაწვდომობის გასაგებად.",
   "Language": "ენა",
   "Currency": "ვალუტა",
   "Dubai, United Arab Emirates": "დუბაი, არაბთა გაერთიანებული საამიროები",

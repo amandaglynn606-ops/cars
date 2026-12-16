@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "Messaggio (facoltativo)",
+  "Vehicle (optional)": "Veicolo (facoltativo)",
+  "HyperHive receives your enquiry for Zavi.": "HyperHive riceve la richiesta per conto di Zavi.",
+  "Check the country code and phone number.": "Verifica il prefisso internazionale e il numero di telefono.",
+  "Check your email address.": "Verifica il tuo indirizzo email.",
+  "Check your details and remove any links.": "Controlla i dati e rimuovi eventuali link.",
+  "Unable to send. Please try again.": "Invio non riuscito. Riprova.",
+  "Leave your details for availability and a quote.": "Lascia i tuoi recapiti per verificare la disponibilità e ricevere un preventivo.",
   "Language": "Lingua",
   "Currency": "Valuta",
   "Dubai, United Arab Emirates": "Dubai, Emirati Arabi Uniti",

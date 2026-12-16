@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "رسالة (اختياري)",
+  "Vehicle (optional)": "السيارة (اختياري)",
+  "HyperHive receives your enquiry for Zavi.": "تستقبل HyperHive استفسارك بالنيابة عن Zavi.",
+  "Check the country code and phone number.": "تحقق من رمز الدولة ورقم الهاتف.",
+  "Check your email address.": "تحقق من بريدك الإلكتروني.",
+  "Check your details and remove any links.": "تحقق من بياناتك وأزل أي روابط.",
+  "Unable to send. Please try again.": "تعذر الإرسال. حاول مرة أخرى.",
+  "Leave your details for availability and a quote.": "اترك بياناتك لمعرفة التوفر والحصول على عرض سعر.",
   "Language": "اللغة",
   "Currency": "العملة",
   "Dubai, United Arab Emirates": "دبي، الإمارات العربية المتحدة",

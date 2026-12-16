@@ -1,5 +1,4 @@
 import { localizedMetadata } from '@/lib/language-server'
-import Link from '@/components/LocalizedLink'
 import BookingForm from '@/components/BookingForm'
 import SingleLineHeading from '@/components/SingleLineHeading'
 import { getAllCars, getCarBySlug } from '@/lib/fleet'
@@ -28,13 +27,11 @@ export default async function BookPage({
         <SingleLineHeading text="Request a reservation" />
         <p className="z-lead">
           <T>
-            Complete your reservation details. The team will confirm availability and your final
-            quote.
+            Leave your details for availability and a quote.
           </T>
         </p>
       </header>
       <BookingForm
-        maxUploadBytes={(process.env.VERCEL === '1' ? 3 : 32) * 1024 * 1024}
         cars={getAllCars()}
         initialCar={p.car ? getCarBySlug(p.car) : undefined}
         initialStart={p.start}

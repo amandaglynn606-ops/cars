@@ -1,5 +1,5 @@
 import { localizedMetadata } from '@/lib/language-server'
-import Link from '@/components/LocalizedLink'
+import EnquiryForm from '@/components/EnquiryForm'
 import { getAllCars } from '@/lib/fleet'
 import { hasWhatsapp } from '@/lib/config'
 import ContactActions from '@/components/ContactActions'
@@ -8,7 +8,7 @@ import { deliveryLocations } from '@/lib/delivery'
  const sourceMetadata = {
   title: 'Contact Zavi',
   description:
-    'Send Zavi your preferred vehicle, rental dates and delivery location. Availability and delivery charges are confirmed with your quote.',
+    'Ask Zavi about luxury car rentals in Dubai. Availability and delivery charges are confirmed with your quote.',
   alternates: { canonical: '/contact' },
 }
 export default function Page() {
@@ -23,7 +23,7 @@ export default function Page() {
           <T>Ask about a rental</T>
         </h1>
         <p className="z-lead">
-          <T>Send your preferred car, dates and delivery location.</T>
+          <T>Leave your details for availability and a quote.</T>
         </p>
       </header>
       <section className="z-section z-book-grid">
@@ -31,16 +31,7 @@ export default function Page() {
           <h2 className="font-display display-md" style={{ marginBottom: 25 }}>
             <T>Request availability and a quote</T>
           </h2>
-          <p className="z-note" style={{ fontSize: 14, marginBottom: 30 }}>
-            <T>
-              Share your preferred vehicle and dates through our reservation form. The Zavi team
-              will review your request and get in touch using the contact details you provide.
-            </T>
-          </p>
-          <Link href="/book" className="z-button">
-            <T>Send a rental request</T>
-            <Icon name="arrow" />
-          </Link>
+          <EnquiryForm kind="contact" />
           {hasWhatsapp() && (
             <div style={{ marginTop: 30 }}>
               <ContactActions />

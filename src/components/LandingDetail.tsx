@@ -229,13 +229,11 @@ export default async function LandingDetail({
         </h2>
         <p className="z-note">
           <T>
-            Choose your car and dates, then add the details of your plans. Sending this form creates
-            a pending request; no payment is taken.
+            Leave your details for availability and a quote.
           </T>
         </p>
         <BookingForm
           cars={cars}
-          initialLocation={location?.region || 'Dubai'}
           initialNotes={context}
         />
       </section>

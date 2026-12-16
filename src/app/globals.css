@@ -2987,3 +2987,19 @@ html.lenis body {
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
+
+.z-quick-enquiry, .z-quick-success {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0,1fr);
+  align-content: start;
+  gap: 15px;
+}
+.z-quick-enquiry .z-field { margin: 0; font-size: 13px; gap: 6px; min-width: 0; }
+.z-quick-enquiry :is(input,select,textarea) { font-size: 16px; min-width: 0; }
+.z-quick-enquiry .z-field textarea { min-height: 74px; }
+.z-quick-enquiry .z-note a { text-decoration: underline; }
+.z-quick-enquiry .z-phone-controls { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+.z-quick-enquiry .z-phone-controls select { text-overflow: ellipsis; font-size: 14px; }
+.z-quick-enquiry .z-button { width: 100%; }
+.z-quick-success { padding-block: 30px; color: var(--z-bronze); }

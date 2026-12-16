@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "Mesaj (isteğe bağlı)",
+  "Vehicle (optional)": "Araç (isteğe bağlı)",
+  "HyperHive receives your enquiry for Zavi.": "HyperHive talebinizi Zavi adına alır.",
+  "Check the country code and phone number.": "Ülke kodunu ve telefon numarasını kontrol edin.",
+  "Check your email address.": "E-posta adresinizi kontrol edin.",
+  "Check your details and remove any links.": "Bilgilerinizi kontrol edin ve bağlantıları kaldırın.",
+  "Unable to send. Please try again.": "Gönderilemedi. Lütfen tekrar deneyin.",
+  "Leave your details for availability and a quote.": "Müsaitlik ve fiyat teklifi için iletişim bilgilerinizi bırakın.",
   "Language": "Dil",
   "Currency": "Para birimi",
   "Dubai, United Arab Emirates": "Dubai, Birleşik Arap Emirlikleri",

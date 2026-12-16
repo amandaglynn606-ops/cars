@@ -1,4 +1,12 @@
 {
+  "Message (optional)": "Bericht (optioneel)",
+  "Vehicle (optional)": "Auto (optioneel)",
+  "HyperHive receives your enquiry for Zavi.": "HyperHive ontvangt uw aanvraag namens Zavi.",
+  "Check the country code and phone number.": "Controleer de landcode en het telefoonnummer.",
+  "Check your email address.": "Controleer uw e-mailadres.",
+  "Check your details and remove any links.": "Controleer uw gegevens en verwijder links.",
+  "Unable to send. Please try again.": "Verzenden mislukt. Probeer het opnieuw.",
+  "Leave your details for availability and a quote.": "Laat uw gegevens achter voor beschikbaarheid en een offerte.",
   "Language": "Taal",
   "Currency": "Valuta",
   "Dubai, United Arab Emirates": "Dubai, Verenigde Arabische Emiraten",

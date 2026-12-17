@@ -3,14 +3,21 @@ import { languages, currencies } from '@/lib/regions'
 import { T, useRegional } from './RegionalProvider'
 import Link from './LocalizedLink'
 import ZaviLogo from './ZaviLogo'
+import Icon from './Icon'
 export default function RegionalBar({ onNavigate }: { onNavigate?: () => void }) {
   const { language, currency, setLanguage, setCurrency, exchange, busy, error, t } = useRegional()
   return (
     <div className="z-regional-bar">
       <div className="container-lux z-regional-inner">
-        <span className="z-regional-note">
-          <T>Delivery across the UAE. Charges vary by location.</T>
-        </span>
+        <div className="z-regional-contact">
+          <a className="z-topbar-phone" href="tel:+971545974005" dir="ltr">
+            <Icon name="phone" size={16} />
+            +971 54 597 4005
+          </a>
+          <span className="z-regional-note">
+            <T>Delivery across the UAE. Charges vary by location.</T>
+          </span>
+        </div>
         <Link href="/" className="z-topbar-logo" aria-label="Zavi" onClick={onNavigate}>
           <ZaviLogo />
         </Link>

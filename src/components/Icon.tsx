@@ -12,12 +12,14 @@ export default function Icon({
     | 'check'
     | 'chevron'
     | 'pin'
+    | 'phone'
     | 'calendar'
     | 'grid'
     | 'plus'
   size?: number
 }) {
   const paths = {
+    phone: 'M4 3h4l2 5-3 2a16 16 0 0 0 7 7l2-3 5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1Z',
     plus: 'M12 4v16M4 12h16',
     arrow: 'M4 12h15m-6-6 6 6-6 6',
     search: 'm21 21-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',

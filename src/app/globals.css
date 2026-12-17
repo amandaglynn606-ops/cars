@@ -17,6 +17,25 @@
   min-height: 66px;
   gap: 16px;
 }
+.z-regional-contact {
+  display: grid;
+  justify-items: start;
+}
+.z-topbar-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #f0e6d6;
+  white-space: nowrap;
+}
+.z-topbar-phone:hover,
+.z-topbar-phone:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .z-topbar-logo {
   grid-column: 2;
   grid-row: 1;
@@ -117,7 +136,14 @@ html:not([lang='en']) .z-header-cta {
   .z-regional-controls label:first-child { grid-column: 1; }
   .z-regional-controls label:last-child { grid-column: 3; }
   .z-topbar-logo .zavi-logo { font-size: 34px; }
-  .z-regional-inner { gap: 10px; }
+  .z-topbar-logo { padding-block: 4px 0; }
+  .z-regional-inner { gap: 0 10px; }
+  .z-regional-contact {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-items: center;
+  }
+  .z-topbar-phone { min-height: 40px; }
   .z-regional-controls select {
     width: 100%;
     max-width: 100%;
@@ -2941,7 +2967,7 @@ html.lenis body {
 }
 .z-regional-note {
   line-height: 1.6;
-  padding-block: 8px;
+  padding-bottom: 6px;
 }
 .z-contact-recap {
   padding: 20px;

@@ -3,7 +3,7 @@ import BookingForm from '@/components/BookingForm'
 import SingleLineHeading from '@/components/SingleLineHeading'
 import { getAllCars, getCarBySlug } from '@/lib/fleet'
 import { rentalRequestContext } from '@/lib/home-rentals'
- const sourceMetadata = { title: 'Request a Reservation', robots: { index: false, follow: true } }
+const sourceMetadata = { title: 'Request a Reservation' }
 export default async function BookPage({
   searchParams,
 }: {

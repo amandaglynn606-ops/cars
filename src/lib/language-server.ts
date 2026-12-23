@@ -21,7 +21,7 @@ export async function localizedMetadata(source: unknown): Promise<Metadata> {
   const { language, t, pathname } = await languageContext()
   const original = meta.alternates?.canonical
   const canonical = typeof original === 'string' ? new URL(original, siteConfig.url).pathname : pathname
-  const privatePage = /^\/(?:admin|api|book)(?:\/|$)/.test(canonical)
+  const privatePage = /^\/(?:admin|api)(?:\/|$)/.test(canonical)
   const rawTitle = typeof meta.title === 'string' ? meta.title : (meta.title && 'default' in meta.title ? meta.title.default : 'Luxury Car Rental in Dubai')
   const originalTitle = String(rawTitle).replace(/(?:\s*\|\s*Zavi)+$/i, '') + ' | Zavi'
   const override = (seoCopy as Record<string, Record<string, {title: string; description: string}>>)[canonical]?.[language]
